@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ankit Yadav</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06060a;
+      --surface: #0e0e16;
+      --border: #1c1c2e;
+      --accent: #7c6aff;
+      --accent2: #c084fc;
+      --text: #f1f0ff;
+      --muted: #4a4a6a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124,106,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(192,132,252,0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 52px;
+      animation: slideDown 0.9s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .avatar-wrap {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      opacity: 0.35;
+      filter: blur(10px);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .avatar-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    @keyframes glowPulse {
+      0%,100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.1); }
+    }
+
+    h1.name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(36px, 9vw, 56px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffffff 20%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    /* SECTION */
+    .section {
+      width: 100%;
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-left: 2px;
+      font-weight: 500;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* CARDS */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    a.card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+
+    .card-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,106,255,0.07), rgba(192,132,252,0.03));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    a.card:hover .card-shine { opacity: 1; }
+
+    a.card:hover {
+      border-color: rgba(124,106,255,0.45);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 60px rgba(124,106,255,0.14), 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    a.card:active { transform: scale(0.97); }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 21px;
+    }
+
+    .icon-box.project {
+      background: linear-gradient(135deg, rgba(124,106,255,0.2), rgba(192,132,252,0.12));
+      border: 1px solid rgba(124,106,255,0.25);
+    }
+
+    .icon-box.ig {
+      background: linear-gradient(135deg, #f09433, #e6683c 35%, #dc2743 60%, #bc1888);
+    }
+
+    .icon-box.tg {
+      background: linear-gradient(135deg, #2aabee, #1a85c0);
+    }
+
+    .icon-box.empty {
+      background: transparent;
+      border: 1.5px dashed #1e1e38;
+      font-size: 18px;
+      color: #2a2a4a;
+    }
+
+    .card-body { display: flex; flex-direction: column; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 300;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      background: rgba(124,106,255,0.1);
+      border: 1px solid rgba(124,106,255,0.2);
+      color: var(--accent2);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .live-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .arrow {
+      font-size: 19px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+      transition: color 0.25s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      flex-shrink: 0;
+    }
+
+    a.card:hover .arrow {
+      color: var(--accent2);
+      transform: translate(4px, -4px);
+    }
+
+    a.card.dim {
+      pointer-events: none;
+      opacity: 0 !important;
+      animation: slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards !important;
+    }
+
+    a.card.dim.show { opacity: 0.22 !important; }
+
+    .d1 { animation-delay: 0.10s; }
+    .d2 { animation-delay: 0.20s; }
+    .d3 { animation-delay: 0.30s; }
+    .d4 { animation-delay: 0.40s; }
+    .d5 { animation-delay: 0.50s; }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #1e1e36;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: slideUp 0.7s ease 0.6s both;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="avatar-wrap">
+      <div class="avatar-circle">AY</div>
+    </div>
+    <h1 class="name">Ankit Yadav</h1>
+    <p class="tagline">Creator &nbsp;·&nbsp; Builder</p>
+  </header>
+
+  <!-- PROJECTS FIRST -->
+  <div class="section">
+    <div class="section-label">Projects</div>
+    <div class="cards">
+
+      <a class="card d1" href="https://reviewmyx.netlify.app" target="_blank" rel="noopener">
+        <div class="card-shine"></div>
+        <div class="card-left">
+          <div class="icon-box project">🔍</div>
+          <div class="card-body">
+            <div class="card-title">ReviewMyX</div>
+            <div class="card-sub">reviewmyx.netlify.app</div>
+            <span class="live-badge">Live</span>
+          </div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+      <a class="card dim show d2" href="#" rel="noopener">
+        <div class="card-shine"></div>
+        <div class="card-left">
+          <div class="icon-box empty">+</div>
+          <div class="card-body">
+            <div class="card-title">Future Project</div>
+            <div class="card-sub">Coming soon…</div>
+          </div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+      <a class="card dim show d3" href="#" rel="noopener">
+        <div class="card-shine"></div>
+        <div class="card-left">
+          <div class="icon-box empty">+</div>
+          <div class="card-body">
+            <div class="card-title">Future Project</div>
+            <div class="card-sub">Coming soon…</div>
+          </div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SOCIALS BELOW -->
+  <div class="section">
+    <div class="section-label">Socials</div>
+    <div class="cards">
+
+      <a class="card d4" href="https://instagram.com/the.ankit.fx" target="_blank" rel="noopener">
+        <div class="card-shine"></div>
+        <div class="card-left">
+          <div class="icon-box ig">📸</div>
+          <div class="card-body">
+            <div class="card-title">Instagram</div>
+            <div class="card-sub">@the.ankit.fx</div>
+          </div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+      <a class="card d5" href="https://t.me/ankitdyadav" target="_blank" rel="noopener">
+        <div class="card-shine"></div>
+        <div class="card-left">
+          <div class="icon-box tg">✈️</div>
+          <div class="card-body">
+            <div class="card-title">Telegram</div>
+            <div class="card-sub">@ankitdyadav</div>
+          </div>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+
+    </div>
+  </div>
+
+  <p class="footer">© 2025 Ankit Yadav</p>
+
+</div>
+</body>
+</html>
